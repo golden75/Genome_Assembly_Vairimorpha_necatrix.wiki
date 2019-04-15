@@ -38,4 +38,12 @@ Output will give:
 The `histogram.png` will have two peaks for **haploid** and **diploid** level of coverage.   
 ![histogram](https://github.com/golden75/Genome_Assembly_Vairimorpha_necatrix/blob/master/images/cns_p_ctg.aligned.sd.bam.histogram.png)
 
+Choose read-depth cutoffs for low read depth, midpoint between the **haploid** and **diploid** peaks, and high read-read-depth cutoff.  
+low-cutoff = 10  
+midpoint = 70  
+high-cutoff = 190  
+
+  
+### Step 2:   
+
  

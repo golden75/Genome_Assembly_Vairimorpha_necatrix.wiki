@@ -36,6 +36,6 @@ Output will give:
 ```  
 
 The `histogram.png` will have two peaks for **haploid** and **diploid** level of coverage.   
-[histogram](https://github.com/golden75/Genome_Assembly_Vairimorpha_necatrix.git/images/cns_p_ctg.aligned.sd.bam.histogram.png)   
+![histogram](https://github.com/golden75/Genome_Assembly_Vairimorpha_necatrix/blob/master/images/cns_p_ctg.aligned.sd.bam.histogram.png)
 
  

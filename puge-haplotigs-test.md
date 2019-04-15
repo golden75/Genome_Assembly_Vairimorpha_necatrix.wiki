@@ -46,4 +46,10 @@ high-cutoff = 190
   
 ### Step 2:   
 
- 
+In this step it will use the cutoffs and the read depth information, to flag **suspect**' and '**junk**' contigs. 
+
+Contigs are:
+*   **suspect** if its outside the **diploid** level of coverage   
+*   **junk** if they are mostly abnormal coverage (very load or high)   
+
+

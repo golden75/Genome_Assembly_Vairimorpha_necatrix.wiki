@@ -35,4 +35,7 @@ Output will give:
         └── mpileup.stderr
 ```  
 
-The `histogram.png` will have two peaks for **haploid** and **diploid** level of coverage.    
+The `histogram.png` will have two peaks for **haploid** and **diploid** level of coverage.   
+[histogram](/image/cns_p_ctg.aligned.sd.bam.histogram.png)   
+
+ 

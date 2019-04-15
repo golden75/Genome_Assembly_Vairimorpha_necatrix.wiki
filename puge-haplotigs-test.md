@@ -11,4 +11,28 @@ Path: `/home/FCAM/nperera/Tutorial/purge_haplotigs_tutorial`
 └── cns_p_ctg.fasta.fai 
 ```   
 
- 
+### Step 1: Coverage Analysis  
+
+Coverage analysis over your BAM file and use the output to generate a read-depth histogram.  
+Should be able to parallelization using `-threads`, but I was not able to do it.  
+
+```bash
+module load N_purge_haplotigs/1.0 
+
+purge_haplotigs readhist -b cns_p_ctg.aligned.sd.bam -g cns_p_ctg.fasta
+```  
+
+Output will give:  
+```
+├── cns_p_ctg.aligned.sd.bam.gencov
+├── cns_p_ctg.aligned.sd.bam.histogram.png
+└── tmp_purge_haplotigs
+    ├── MISC
+    │   └── cns_p_ctg.aligned.sd.bam.histogram.csv
+    ├── purge_haplotigs_readhist.log
+    └── STDERR
+        ├── gen_histogram.stderr
+        └── mpileup.stderr
+```  
+
+The `histogram.png` will have two peaks for **haploid** and **diploid** level of coverage.    

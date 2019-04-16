@@ -49,7 +49,10 @@ high-cutoff = 190
 In this step it will use the cutoffs and the read depth information, to flag **suspect**' and '**junk**' contigs. 
 
 Contigs are:
-*   **suspect** if its outside the **diploid** level of coverage   
-*   **junk** if they are mostly abnormal coverage (very load or high)   
+*   **suspect** if its outside the __diploid__ level of coverage  
+	*  contigs will be analysed in the third step   
+*   **junk** if they are mostly abnormal coverage (very load or high)  
+	*  contigs will be removed from the assembly  
+ 
 
 

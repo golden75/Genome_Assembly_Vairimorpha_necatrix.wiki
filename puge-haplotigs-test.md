@@ -67,7 +67,79 @@ This will produce the csv file
 ```  
 
    
-### Step 3:   
+### Step 3: Purging (identify and remove haplotigs)  
+ 
+```bash
+purge_haplotigs purge  -g cns_p_ctg.fasta  -c coverage_stats.csv
+```  
 
+This will produce  
+```
+├── curated.contig_associations.log
+├── curated.haplotigs.fasta
+├── curated.fasta
+├── curated.artefacts.fasta
+├── curated.reassignments.tsv
+└── tmp_purge_haplotigs
+    ├── assembly.4G.mmi
+    ├── assembly.fasta
+    ├── CONTIGS
+    │   ├── 000000F.fasta
+
+    │   └── 000090F.fasta
+    ├── COV
+    ├── hit_summary.tsv
+    ├── minimap2.4G.paf
+    ├── minimap2.4G.paf.index
+    ├── MISC
+    │   └── cns_p_ctg.aligned.sd.bam.histogram.csv
+    ├── purge_haplotigs_purge.log
+    ├── purge_haplotigs_readhist.log
+    ├── STDERR
+    │   ├── gen_histogram.stderr
+    │   ├── minimap2.idx.stderr
+    │   ├── minimap2.stderr
+    │   └── mpileup.stderr
+    ├── suspects.fasta
+    └── TMP_ALN
+```  
+
+From the output  
+*   **curated.fasta** : Currated new __haploid__ assembly  
+*   **curated.haplotigs.fasta**  : reassigned contigs  
+
+if you run the pipeline on concatenated FALCON_unzip primary contigs + haplotigs  
+*   Then the curated __diploid__ assembly with be 
+	*   curated.fasta  
+	*   curated.haplotigs.fasta   
+
+If you run the pipline on just the FALCON_unzip primary contigs then you will need to add the **FALCON_unzip** haplotigs onto **curated.haplotigs.fasta** for diploid assembly  
+
+  
+*   **curated.artefacts.fasta**  : contigs that were flagged as 'junk' based on read-depth information.   
+	*   It is assumed that if the reads can not be mapped will to the contigs then they are likely artefactual contigs.   
+	*   If the reads map at a depth much greater than the rest of the assembly, then they __organelle__ contigs or __collapsed__ repetitive elements.  
+you may keep __organelle__ or __collapsed__ contigs, or you might choose to turn this feature altogether.   
+
+  
+*   **curated.reassignments.tsv**  : Tab-seperated file,  
+	*   lists all the reassignments that were made as well as the two alignment scores used to determind the reassignments.  
+	*   It also lists the contigs that were kept and the contigs that were flagged earlier as 'junk' based on the read-depth information   
+  
+
+*   **curated.contig_associations.log**  :  shows the purging order for the contig reassignments   
+```
+000062F,PRIMARY -> 000071F,HAPLOTIG -> 000072F,HAPLOTIG
+                                    -> 000075F,REPEAT
+                -> 000086F,HAPLOTIG
+```   
+
+	*   000086F and 000071F were identified as haplotigs of 000062F  
+	*   Contigs 000072F and 000075F were identified as haplotigs of 000071F   
+
+> __NOTE__ : alignements are not necessarily nested, but it can be used as a reference for furture investigate.  
+> Can concatnate these four haplotigs and run then against __mummer__, __delta-filter__ and __mumerplot__ to see how much haplotigs are nested.   
+
+ 
 
 

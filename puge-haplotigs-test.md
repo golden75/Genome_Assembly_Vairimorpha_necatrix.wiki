@@ -110,8 +110,8 @@ From the output
 
 > if you run the pipeline on concatenated FALCON_unzip primary contigs + haplotigs  
 > *   Then the curated __diploid__ assembly with be 
->	*   curated.fasta  
->	*   curated.haplotigs.fasta   
+>       	*   curated.fasta  
+>	        *   curated.haplotigs.fasta   
 
 > If you run the pipline on just the FALCON_unzip primary contigs then you will need to add the **FALCON_unzip** haplotigs onto **curated.haplotigs.fasta** for diploid assembly  
 

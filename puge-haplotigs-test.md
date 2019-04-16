@@ -54,5 +54,20 @@ Contigs are:
 *   **junk** if they are mostly abnormal coverage (very load or high)  
 	*  contigs will be removed from the assembly  
  
+The threashold the contigs flaged as __suspect__ and __junk__ can be changed using `-s` and `-j` flags.   
+Also can turn off junking contigs by setting the `-j` flag to a value greater than 100, `-j 101`   
+
+```bash  
+purge_haplotigs  contigcov  -i cns_p_ctg.aligned.sd.bam.gencov  -l 10  -m 70  -h 190
+```  
+
+This will produce the csv file 
+```
+├── coverage_stats.csv
+```  
+
+   
+### Step 3:   
+
 
 

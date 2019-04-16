@@ -108,12 +108,12 @@ From the output
 *   **curated.fasta** : Currated new __haploid__ assembly  
 *   **curated.haplotigs.fasta**  : reassigned contigs  
 
-if you run the pipeline on concatenated FALCON_unzip primary contigs + haplotigs  
-*   Then the curated __diploid__ assembly with be 
-	*   curated.fasta  
-	*   curated.haplotigs.fasta   
+> if you run the pipeline on concatenated FALCON_unzip primary contigs + haplotigs  
+> *   Then the curated __diploid__ assembly with be 
+>	*   curated.fasta  
+>	*   curated.haplotigs.fasta   
 
-If you run the pipline on just the FALCON_unzip primary contigs then you will need to add the **FALCON_unzip** haplotigs onto **curated.haplotigs.fasta** for diploid assembly  
+> If you run the pipline on just the FALCON_unzip primary contigs then you will need to add the **FALCON_unzip** haplotigs onto **curated.haplotigs.fasta** for diploid assembly  
 
   
 *   **curated.artefacts.fasta**  : contigs that were flagged as 'junk' based on read-depth information.   
